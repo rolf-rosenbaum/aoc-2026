@@ -13,9 +13,9 @@ fun main() {
     part2(input).writeToConsole()
 }
 
-private fun multiplyTopThree(input: List<String>, comp: (a: Int, b: Int) -> Int): Int =
+private fun multiplyTopThree(input: List<String>, compare: (a: Int, b: Int) -> Int): Int =
     input.asSequence().map { it to input.count { n -> n == it } }
-        .sortedWith { a, b -> comp(b.second, a.second) }
+        .sortedWith { a, b -> compare(b.second, a.second) }
         .toSet()
         .take(3)
         .map { it.first.toInt() }
